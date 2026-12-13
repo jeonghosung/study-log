@@ -14,3 +14,6 @@
 ## 4. `AdaptiveAvgPool2d((1, 1))`와 분류기(`fc`)
 - 마지막 feature map을 `(1, 1)` 크기로 평균 풀링해 채널 수 `C`에 맞춘 고정 길이 벡터 `(B, C)`로 만든다.
 - 입력 해상도나 앞단 공간 크기 변화에 덜 의존하게 만들어 분류기(`fc`) 입력 차원을 일정하게 유지한다.
+
+## 5. 실습 메모
+- `stride=2` 또는 채널 변경 시 `shortcut`에 `1x1 Conv + BatchNorm`이 들어가고, `AdaptiveAvgPool2d((1, 1))` 뒤 `flatten`을 거쳐 `fc`로 이어지는 흐름을 기준으로 이해한다.
