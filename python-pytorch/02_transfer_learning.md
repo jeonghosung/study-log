@@ -11,3 +11,7 @@
 
 ## 3. 주의할 점
 - 평가/검증 시 `model.eval()`과 `torch.no_grad()`를 사용해 `BatchNorm2d` 통계 갱신과 `Dropout` 활성화를 막아야 함
+  
+## 4. `model.fc` 교체와 옵티마이저 연결
+- 출력 클래스 수에 맞춰 `model.fc`를 새 `nn.Linear(in_features, num_classes)`로 교체하면 새로 만든 레이어는 기본적으로 `requires_grad = True` 상태가 된다.
+- 옵티마이저에는 `p.requires_grad`가 `True`인 파라미터만 넘겨 고정된 백본 파라미터의 불필요한 갱신을 피한다.
