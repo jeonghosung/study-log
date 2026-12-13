@@ -12,3 +12,7 @@
 - 학습 시 `model.train()`을 호출해야 `BatchNorm2d`의 `running_mean`/`running_var` 갱신과 `Dropout`이 정상 동작한다.
 - `optimizer.zero_grad()` → `loss.backward()` → `optimizer.step()` 순서로 그래디언트 초기화, 역전파, 파라미터 갱신을 수행한다.
 - 평가/검증 시에는 `model.eval()`과 `with torch.no_grad():`를 사용해 불필요한 그래디언트 추적을 막고 추론 모드로 동작하게 한다.
+
+## 4. 배치 shape 점검과 추론 디버깅
+- `next(iter(train_loader))`로 한 배치의 텐서 shape과 dtype을 먼저 확인하면 차원 불일치 오류를 빠르게 잡을 수 있다.
+- `model.eval()`은 `BatchNorm2d`가 누적된 `running_mean`/`running_var`를 고정 사용해 추론하고 `Dropout`을 비활성화하며, `torch.no_grad()`는 그래디언트 추적을 꺼서 메모리와 연산 시간을 줄인다.
