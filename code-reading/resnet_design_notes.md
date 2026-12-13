@@ -1,1 +1,12 @@
-# ResNet 설계 의도 독해 노트
+# ResNet BasicBlock 정리
+
+## 1. 핵심 아이디어: 잔차 연결 (`F(x) + x`)
+- 입력 `x`를 그대로 더해주는 지름길(`shortcut`)을 두어, 출력 전체가 아니라 입력 대비 변화량(잔차, Residual)만 학습하도록 만든 구조
+- 깊은 신경망에서 역전파 시 기울기가 소실되는 현상을 완화하는 데 핵심적인 역할
+
+## 2. `shortcut`이 필요한 경우
+- 입력 `x`와 두 번의 Conv를 거친 출력 `out`의 텐서 shape(채널 수, 높이·너비)이 같으면 `x`를 그대로 더함
+- `stride=2`로 크기를 줄이거나 채널 수(`in_channels` → `out_channels`)가 바뀔 때는 shape을 맞추기 위해 `1x1 Conv + BatchNorm` (필요시 `stride=2`)을 적용함
+
+## 3. 주의할 점
+- `out + shortcut(x)`로 잔차를 먼저 더한 뒤에 마지막 `ReLU`를 적용함
